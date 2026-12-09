@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{95\% Confidence Intervals for Test Accuracy and Melanoma Recall,\\ Before and After the Melanoma Threshold}
+\author{CSC 422 Team 22}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Setup}
+
+We score the same trained ResNet-50 on the held-out test split under two decision
+rules:
+\begin{itemize}
+  \item \textbf{Before:} plain argmax, the class with the highest probability (the
+  midterm \texttt{metrics.json}).
+  \item \textbf{After:} the melanoma threshold from \texttt{src/config.py}: predict
+  melanoma when $P(\text{mel}) \ge 0.20$, otherwise the most likely of the other six
+  classes (\texttt{test\_metrics.json} from \texttt{src/test/score\_model.py}).
+\end{itemize}
+Counts come from each run's confusion matrix.
+
+\begin{center}
+\begin{tabular}{llccc}
+\toprule
+Rule & Quantity & Successes $k$ & Trials $n$ & $\hat p = k/n$ \\
+\midrule
+Before & Overall accuracy (all 7 classes) & 1128 & 1504 & 0.7500 \\
+Before & Melanoma recall (true mel called mel) & 103 & 168 & 0.6131 \\
+\midrule
+After & Overall accuracy (all 7 classes) & 1052 & 1504 & 0.6995 \\
+After & Melanoma recall (true mel called mel) & 138 & 168 & 0.8214 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each test image is one trial with a yes/no outcome (correct or not; for recall, caught
+or not), so we model $k \sim \text{Binomial}(n, p)$ and want an interval for the true
+rate $p$. We use $z = z_{0.975} = 1.95996$.
+
+\section*{Derivation}
+
+\subsection*{1. Sampling distribution of $\hat p$}
+
+Let $X_i \in \{0, 1\}$ be the outcome of trial $i$, with $\Pr(X_i = 1) = p$. Then
+\[
+  \mathbb{E}[X_i] = p, \qquad \operatorname{Var}(X_i) = p(1-p),
+\]
+and for $\hat p = \frac{1}{n}\sum_{i=1}^n X_i$ with independent trials,
+\[
+  \mathbb{E}[\hat p] = p, \qquad
+  \operatorname{Var}(\hat p) = \frac{1}{n^2} \sum_{i=1}^n \operatorname{Var}(X_i)
+  = \frac{p(1-p)}{n}.
+\]
+By the Central Limit Theorem, for large $n$,
+\[
+  Z = \frac{\hat p - p}{\sqrt{p(1-p)/n}} \;\approx\; \mathcal{N}(0, 1),
+  \qquad\text{so}\qquad
+  \Pr\!\left( |Z| \le z \right) \approx 0.95 .
+\]
+
+\subsection*{2. Wald interval}
+
+The Wald interval replaces the unknown $p$ in the standard error with $\hat p$:
+\[
+  \widehat{\mathrm{SE}} = \sqrt{\frac{\hat p (1-\hat p)}{n}},
+  \qquad
+  \text{CI}_{\text{Wald}} = \hat p \pm z \, \widehat{\mathrm{SE}} .
+\]
+It is simple, but it can be poor when $\hat p$ is near 0 or 1 or $n$ is small, because
+the standard error is estimated at $\hat p$ instead of at the true $p$.
+
+\subsection*{3. Wilson score interval}
+
+The Wilson interval keeps the true $p$ in the standard error and solves
+$|Z| \le z$ for $p$ directly:
+\[
+  \frac{(\hat p - p)^2}{p(1-p)/n} \le z^2 .
+\]
+Multiply both sides by $p(1-p)/n$ and expand:
+\[
+  \hat p^2 - 2\hat p\, p + p^2 \le \frac{z^2}{n}\,p - \frac{z^2}{n}\,p^2 .
+\]
+Collect powers of $p$ into a quadratic $a p^2 + b p + c \le 0$:
+\[
+  \underbrace{\left(1 + \frac{z^2}{n}\right)}_{a} p^2
+  \;-\; \underbrace{\left(2\hat p + \frac{z^2}{n}\right)}_{-b} p
+  \;+\; \underbrace{\hat p^2}_{c} \;\le\; 0 .
+\]
+Since $a > 0$, the inequality holds between the two roots
+$p = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. The discriminant simplifies as
+\[
+  b^2 - 4ac
+  = \left(2\hat p + \tfrac{z^2}{n}\right)^2 - 4\left(1+\tfrac{z^2}{n}\right)\hat p^2
+  = \frac{4 z^2}{n}\,\hat p(1-\hat p) + \frac{z^4}{n^2}
+  = 4z^2\left[\frac{\hat p(1-\hat p)}{n} + \frac{z^2}{4n^2}\right].
+\]
+Dividing numerator and denominator by 2 gives the Wilson interval:
+\[
+  \boxed{
+  \text{CI}_{\text{Wilson}} =
+  \frac{\hat p + \dfrac{z^2}{2n}}{1 + \dfrac{z^2}{n}}
+  \;\pm\;
+  \frac{z}{1 + \dfrac{z^2}{n}}
+  \sqrt{\frac{\hat p(1-\hat p)}{n} + \frac{z^2}{4n^2}}
+  }
+\]
+Its center is pulled slightly toward $\tfrac12$, and it stays inside $[0, 1]$. It
+holds its 95\% coverage better than Wald for moderate $n$, so we report Wilson as the
+main interval.
+
+\section*{Calculations}
+
+Both rules share $n$, so they share these constants:
+for accuracy, $z^2 = 3.84146$, $z^2/n = 0.0025542$, $z^2/(2n) = 0.0012771$,
+$z^2/(4n^2) = 4.25 \times 10^{-7}$; for recall, $z^2/n = 0.022866$,
+$z^2/(2n) = 0.011433$, $z^2/(4n^2) = 3.403 \times 10^{-5}$.
+
+\subsection*{Before, overall accuracy: $k = 1128$, $n = 1504$, $\hat p = 0.75000$}
+
+Wald:
+\[
+  \widehat{\mathrm{SE}} = \sqrt{\frac{0.75000 \times 0.25000}{1504}} = 0.011165,
+  \qquad
+  0.75000 \pm 1.95996 \times 0.011165 = 0.75000 \pm 0.02188
+  = [0.7281,\ 0.7719].
+\]
+
+Wilson:
+\[
+  \text{center} = \frac{0.75000 + 0.0012771}{1.0025542} = 0.74936,
+  \qquad
+  \text{half-width} = \frac{1.95996}{1.0025542}
+  \sqrt{0.00012467 + 4.25 \times 10^{-7}} = 0.02187,
+\]
+\[
+  \text{CI}_{\text{Wilson}} = 0.74936 \pm 0.02187 = [0.7275,\ 0.7712].
+\]
+
+\subsection*{Before, melanoma recall: $k = 103$, $n = 168$, $\hat p = 0.61310$}
+
+Wald:
+\[
+  \widehat{\mathrm{SE}} = \sqrt{\frac{0.61310 \times 0.38690}{168}} = 0.037576,
+  \qquad
+  0.61310 \pm 1.95996 \times 0.037576 = 0.61310 \pm 0.07365
+  = [0.5394,\ 0.6867].
+\]
+
+Wilson:
+\[
+  \text{center} = \frac{0.61310 + 0.011433}{1.022866} = 0.61057,
+  \qquad
+  \text{half-width} = \frac{1.95996}{1.022866}
+  \sqrt{0.0014120 + 3.403 \times 10^{-5}} = 0.07286,
+\]
+\[
+  \text{CI}_{\text{Wilson}} = 0.61057 \pm 0.07286 = [0.5377,\ 0.6834].
+\]
+
+\subsection*{After, overall accuracy: $k = 1052$, $n = 1504$, $\hat p = 0.69947$}
+
+Wald:
+\[
+  \widehat{\mathrm{SE}} = \sqrt{\frac{0.69947 \times 0.30053}{1504}} = 0.011822,
+  \qquad
+  0.69947 \pm 1.95996 \times 0.011822 = 0.69947 \pm 0.02317
+  = [0.6763,\ 0.7226].
+\]
+
+Wilson:
+\[
+  \text{center} = \frac{0.69947 + 0.0012771}{1.0025542} = 0.69896,
+  \qquad
+  \text{half-width} = \frac{1.95996}{1.0025542}
+  \sqrt{0.00013977 + 4.25 \times 10^{-7}} = 0.02315,
+\]
+\[
+  \text{CI}_{\text{Wilson}} = 0.69896 \pm 0.02315 = [0.6758,\ 0.7221].
+\]
+
+\subsection*{After, melanoma recall: $k = 138$, $n = 168$, $\hat p = 0.82143$}
+
+Wald:
+\[
+  \widehat{\mathrm{SE}} = \sqrt{\frac{0.82143 \times 0.17857}{168}} = 0.029548,
+  \qquad
+  0.82143 \pm 1.95996 \times 0.029548 = 0.82143 \pm 0.05791
+  = [0.7635,\ 0.8793].
+\]
+
+Wilson:
+\[
+  \text{center} = \frac{0.82143 + 0.011433}{1.022866} = 0.81424,
+  \qquad
+  \text{half-width} = \frac{1.95996}{1.022866}
+  \sqrt{0.00087310 + 3.403 \times 10^{-5}} = 0.05771,
+\]
+\[
+  \text{CI}_{\text{Wilson}} = 0.81424 \pm 0.05771 = [0.7565,\ 0.8720].
+\]
+
+\section*{Results}
+
+\begin{center}
+\begin{tabular}{llcccc}
+\toprule
+Rule & Quantity & $\hat p$ & $n$ & Wald 95\% CI & Wilson 95\% CI \\
+\midrule
+Before (argmax) & Overall accuracy & 0.750 & 1504 & [0.728, 0.772] & [0.728, 0.771] \\
+Before (argmax) & Melanoma recall  & 0.613 & 168  & [0.539, 0.687] & [0.538, 0.683] \\
+\midrule
+After ($t = 0.20$) & Overall accuracy & 0.699 & 1504 & [0.676, 0.723] & [0.676, 0.722] \\
+After ($t = 0.20$) & Melanoma recall  & 0.821 & 168  & [0.764, 0.879] & [0.757, 0.872] \\
+\midrule
+Change & Overall accuracy & $-0.051$ & & & \\
+Change & Melanoma recall  & $+0.208$ & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Before vs after.} The threshold trades about 5 points of overall accuracy for
+about 21 points of melanoma recall. In both cases the before and after Wilson intervals
+do not overlap: accuracy [0.728, 0.771] vs [0.676, 0.722], recall [0.538, 0.683] vs
+[0.757, 0.872]. Accuracy falls because the extra melanoma calls are mostly wrong on
+non-melanoma images: melanoma calls rise from 230 to 417, and only 35 of the 187 new
+calls are true melanomas (precision drops from 0.448 to 0.331). Of the 152 new false
+alarms, 119 are common moles (nv), the largest class in the test set.
+Non-overlapping intervals are a conservative sign of a real change. Since both rules
+score the same 1504 images, a paired test (McNemar) on the images whose outcome changed
+would be the exact test.
+
+\textbf{Reading the results.} After the change, we are 95\% confident the model's true
+accuracy on images like these is between 67.6\% and 72.2\%, and that it catches between
+75.7\% and 87.2\% of melanomas. The melanoma interval is about 2.5 times wider because it rests on 168
+images instead of 1504. For accuracy, Wald and Wilson agree to three decimals because
+$n$ is large; for recall, Wilson shifts slightly down, since $\hat p$ is closer to 1
+and $n$ is smaller.
+
+\textbf{Caveat: images are not fully independent.} Both intervals assume independent
+trials. Our split keeps each lesion in one split, but some lesions have several images:
+the 1504 test images come from 1120 lesions, and the 168 melanoma images from only 93
+lesions. Images of the same lesion tend to be right or wrong together, so the effective
+sample size is smaller than $n$ and the true intervals are wider than shown, most of
+all for melanoma recall. A bootstrap that resamples whole lesions would account for
+this.
+
+\end{document}

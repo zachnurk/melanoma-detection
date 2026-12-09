@@ -1,0 +1,8 @@
+{
+  "_comment": "Computed by src/baselines/majority.py: predicts the most common training class for every test image in data/split.csv.",
+  "predicts": "nv",
+  "accuracy": 0.668218085106383,
+  "macro_f1": 0.11444514035187611,
+  "balanced_accuracy": 0.14285714285714285,
+  "melanoma_recall": 0.0
+}

@@ -1,0 +1,80 @@
+{
+  "_comment": "Computed by src/baselines/abcd_features.py. Features: hand-made ABCD (asymmetry, border, color, diameter) from an Otsu lesion mask. cv = 5-fold grouped by lesion on train + val; test = refit on train + val, scored once.",
+  "lesion_found_share": 0.999800299550674,
+  "features": [
+    "asymmetry_major",
+    "asymmetry_minor",
+    "border_irregularity",
+    "color_r_mean",
+    "color_r_std",
+    "color_r_skin_gap",
+    "color_g_mean",
+    "color_g_std",
+    "color_g_skin_gap",
+    "color_b_mean",
+    "color_b_std",
+    "color_b_skin_gap",
+    "diameter_pixels",
+    "area_share"
+  ],
+  "logistic_regression": {
+    "cv_mean": {
+      "macro_f1": 0.40239635876907565,
+      "balanced_accuracy": 0.5347639180212378,
+      "melanoma_recall": 0.5619047619047619,
+      "accuracy": 0.5716154579930072
+    },
+    "cv_std": {
+      "macro_f1": 0.018497970506669046,
+      "balanced_accuracy": 0.014022999360380949,
+      "melanoma_recall": 0.050239481356483484,
+      "accuracy": 0.014764529853120757
+    },
+    "test": {
+      "macro_f1": 0.4162408751213854,
+      "balanced_accuracy": 0.5456799231538978,
+      "melanoma_recall": 0.6190476190476191,
+      "accuracy": 0.5844414893617021
+    }
+  },
+  "knn": {
+    "cv_mean": {
+      "macro_f1": 0.35781341841514136,
+      "balanced_accuracy": 0.3201324039163459,
+      "melanoma_recall": 0.2074074074074074,
+      "accuracy": 0.7068492818502039
+    },
+    "cv_std": {
+      "macro_f1": 0.010302573252625366,
+      "balanced_accuracy": 0.008916319411966014,
+      "melanoma_recall": 0.02490709480622184,
+      "accuracy": 0.009145350856559674
+    },
+    "test": {
+      "macro_f1": 0.3447980695949178,
+      "balanced_accuracy": 0.30659939207913617,
+      "melanoma_recall": 0.27380952380952384,
+      "accuracy": 0.7087765957446809
+    }
+  },
+  "decision_tree": {
+    "cv_mean": {
+      "macro_f1": 0.32771130753765654,
+      "balanced_accuracy": 0.42129636313481794,
+      "melanoma_recall": 0.5343915343915343,
+      "accuracy": 0.4816123886706916
+    },
+    "cv_std": {
+      "macro_f1": 0.01377707115837495,
+      "balanced_accuracy": 0.02277528795527485,
+      "melanoma_recall": 0.11411902403845851,
+      "accuracy": 0.016150610858655975
+    },
+    "test": {
+      "macro_f1": 0.32533821399727103,
+      "balanced_accuracy": 0.4243539741332291,
+      "melanoma_recall": 0.6071428571428571,
+      "accuracy": 0.4601063829787234
+    }
+  }
+}

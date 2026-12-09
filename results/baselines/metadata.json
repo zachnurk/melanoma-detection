@@ -1,0 +1,63 @@
+{
+  "_comment": "Computed by src/baselines/metadata.py. Features: age, sex, body site. cv = 5-fold grouped by lesion on train + val; test = refit on train + val, scored once.",
+  "logistic_regression": {
+    "cv_mean": {
+      "macro_f1": 0.1755812470707939,
+      "balanced_accuracy": 0.3466041386941271,
+      "melanoma_recall": 0.11005291005291004,
+      "accuracy": 0.21677971476990546
+    },
+    "cv_std": {
+      "macro_f1": 0.02273526962491409,
+      "balanced_accuracy": 0.03064270460399407,
+      "melanoma_recall": 0.03777051491550211,
+      "accuracy": 0.033839114871287906
+    },
+    "test": {
+      "macro_f1": 0.17996893672836772,
+      "balanced_accuracy": 0.3588996291554927,
+      "melanoma_recall": 0.13095238095238096,
+      "accuracy": 0.2074468085106383
+    }
+  },
+  "knn": {
+    "cv_mean": {
+      "macro_f1": 0.21360943376488475,
+      "balanced_accuracy": 0.2115253243452496,
+      "melanoma_recall": 0.08253968253968254,
+      "accuracy": 0.6801806435947381
+    },
+    "cv_std": {
+      "macro_f1": 0.011203614127280747,
+      "balanced_accuracy": 0.008906498614596916,
+      "melanoma_recall": 0.028512579016523765,
+      "accuracy": 0.006095678259984652
+    },
+    "test": {
+      "macro_f1": 0.2202976478770978,
+      "balanced_accuracy": 0.21668673898951085,
+      "melanoma_recall": 0.09523809523809523,
+      "accuracy": 0.6722074468085106
+    }
+  },
+  "decision_tree": {
+    "cv_mean": {
+      "macro_f1": 0.1821333024894825,
+      "balanced_accuracy": 0.3059626807176937,
+      "melanoma_recall": 0.09947089947089946,
+      "accuracy": 0.3066640270940157
+    },
+    "cv_std": {
+      "macro_f1": 0.006975089160934109,
+      "balanced_accuracy": 0.029662355695625562,
+      "melanoma_recall": 0.050016094383477136,
+      "accuracy": 0.028697959598741954
+    },
+    "test": {
+      "macro_f1": 0.208212202381635,
+      "balanced_accuracy": 0.3178639183467981,
+      "melanoma_recall": 0.08333333333333333,
+      "accuracy": 0.3882978723404255
+    }
+  }
+}

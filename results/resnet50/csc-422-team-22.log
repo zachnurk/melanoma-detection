@@ -1,0 +1,71 @@
+[{"stream_name":"stdout","time":0.731804617,"data":"Fri Oct  2 15:58:39 2026       \n"}
+,{"stream_name":"stdout","time":0.731865797,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":0.731871614,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":0.731875282,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":0.731878665,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":0.731882069,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":0.731885468,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":0.731888933,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":0.775751355,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":0.775770025,"data":"| N/A   46C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":0.775775757,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":0.775781007,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":0.775786317,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":0.77579148,"data":"| N/A   47C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":0.775796664,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":0.775801978,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":0.776559798,"data":"\n"}
+,{"stream_name":"stdout","time":0.776568973,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":0.776573496,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":0.776578857,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":0.776584141,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":0.776589451,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":0.778095944,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":0.778110366,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":12.504798322,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 857.5/857.5 MB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":15.391779253,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 101.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":15.641203592,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.2/23.2 MB 87.5 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":15.782386155,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 875.6/875.6 kB 39.9 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":15.93005973,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 113.0 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":22.513934579,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 663.9/663.9 MB 2.9 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":28.403172912,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 417.9/417.9 MB 4.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":32.637367365,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 168.4/168.4 MB 11.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":33.726780146,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.1/58.1 MB 34.5 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":36.220658829,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 128.2/128.2 MB 15.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":38.717803769,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 204.1/204.1 MB 9.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":42.906378361,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 142.9/142.9 MB 14.0 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":43.397575925,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 99.1/99.1 kB 5.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":47.207179161,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.5/209.5 MB 3.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stderr","time":134.791119721,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":134.791169657,"data":"torchaudio 2.10.0+cu128 requires torch==2.10.0, but you have torch 2.4.1+cu118 which is incompatible.\n"}
+,{"stream_name":"stdout","time":137.711416683,"data":"torch 2.4.1+cu118 on Tesla T4\n"}
+,{"stream_name":"stdout","time":137.739762609,"data":"running: /usr/bin/python3 /kaggle/input/csc422-code/src/train.py --data-dir /kaggle/input --out-dir /kaggle/working\n"}
+,{"stream_name":"stdout","time":180.59515823,"data":"{'train': 7007, 'test': 1504, 'val': 1504}\n"}
+,{"stream_name":"stdout","time":180.663700196,"data":"device: cuda\n"}
+,{"stream_name":"stderr","time":181.040196292,"data":"Downloading: \"https://download.pytorch.org/models/resnet50-11ad3fa6.pth\" to /root/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth\n"}
+,{"stream_name":"stderr","time":181.49017386,"data":"\r  0%|          | 0.00/97.8M [00:00\u003c?, ?B/s]\r 24%|██▍       | 23.9M/97.8M [00:00\u003c00:00, 249MB/s]\r 49%|████▉     | 47.9M/97.8M [00:00\u003c00:00, 250MB/s]\r 73%|███████▎  | 71.8M/97.8M [00:00\u003c00:00, 238MB/s]\r100%|█████████▉| 97.4M/97.8M [00:00\u003c00:00, 250MB/s]\r100%|██████████| 97.8M/97.8M [00:00\u003c00:00, 247MB/s]\n"}
+,{"stream_name":"stdout","time":234.811104944,"data":"head epoch 1: train_loss 1.5294  val_macro_f1 0.3729\n"}
+,{"stream_name":"stdout","time":272.752812464,"data":"head epoch 2: train_loss 1.1922  val_macro_f1 0.4248\n"}
+,{"stream_name":"stdout","time":310.805437121,"data":"head epoch 3: train_loss 1.0908  val_macro_f1 0.4284\n"}
+,{"stream_name":"stdout","time":349.141872499,"data":"head epoch 4: train_loss 0.9719  val_macro_f1 0.4426\n"}
+,{"stream_name":"stdout","time":387.40102767,"data":"head epoch 5: train_loss 0.9478  val_macro_f1 0.4461\n"}
+,{"stream_name":"stdout","time":466.535858269,"data":"finetune epoch 1: train_loss 0.8299  val_macro_f1 0.4948\n"}
+,{"stream_name":"stdout","time":545.590123819,"data":"finetune epoch 2: train_loss 0.7117  val_macro_f1 0.5199\n"}
+,{"stream_name":"stdout","time":624.529708874,"data":"finetune epoch 3: train_loss 0.6325  val_macro_f1 0.5321\n"}
+,{"stream_name":"stdout","time":703.387824859,"data":"finetune epoch 4: train_loss 0.5704  val_macro_f1 0.5588\n"}
+,{"stream_name":"stdout","time":782.253544906,"data":"finetune epoch 5: train_loss 0.5162  val_macro_f1 0.5488\n"}
+,{"stream_name":"stdout","time":861.056839939,"data":"finetune epoch 6: train_loss 0.4693  val_macro_f1 0.5917\n"}
+,{"stream_name":"stdout","time":940.078329882,"data":"finetune epoch 7: train_loss 0.4178  val_macro_f1 0.5826\n"}
+,{"stream_name":"stdout","time":1018.850574094,"data":"finetune epoch 8: train_loss 0.4004  val_macro_f1 0.5830\n"}
+,{"stream_name":"stdout","time":1097.607033452,"data":"finetune epoch 9: train_loss 0.3713  val_macro_f1 0.6019\n"}
+,{"stream_name":"stdout","time":1176.659623089,"data":"finetune epoch 10: train_loss 0.3363  val_macro_f1 0.6098\n"}
+,{"stream_name":"stderr","time":1176.788484945,"data":"/kaggle/input/csc422-code/src/train.py:66: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.\n"}
+,{"stream_name":"stderr","time":1176.788517082,"data":"  model.load_state_dict(torch.load(best_model_path, map_location=compute_device))\n"}
+,{"stream_name":"stdout","time":1186.043602989,"data":"test macro_f1 0.6018  balanced_accuracy 0.6678  melanoma_recall 0.6131\n"}
+,{"stream_name":"stderr","time":1189.497351969,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1189.497399242,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1189.737908322,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1189.737930791,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1190.462795243,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1191.646336203,"data":"[NbConvertApp] Writing 278220 bytes to __results__.html\n"}
+]
